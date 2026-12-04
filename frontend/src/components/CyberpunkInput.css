@@ -83,6 +83,29 @@
 
 .cp-field::placeholder { color: #6b7280; }
 
+.cp-field-password { padding-right: 52px; }
+
+.cp-toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #a099d8;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.cp-toggle:hover { color: #ffffff; background-color: rgba(255, 255, 255, 0.08); }
+.cp-toggle:focus-visible { outline: 2px solid #a099d8; outline-offset: 2px; }
+
 textarea.cp-field { resize: vertical; min-height: 120px; }
 
 select.cp-field {

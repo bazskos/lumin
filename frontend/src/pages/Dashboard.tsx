@@ -431,10 +431,6 @@ const handleGenerate = async (noteId: number, type: 'quiz' | 'summary' | 'flashc
                         <h1 className="text-3xl lg:text-4xl font-bold text-white mb-1">Szia, {user.username}! 👋</h1>
                         <p className="text-slate-400">Jó újra látni. Ma mit szeretnél átnézni?</p>
                     </div>
-                    <div className="bg-white/5 backdrop-blur px-4 py-2 rounded-full flex items-center space-x-2 text-indigo-400 text-sm border border-white/10">
-                        <Zap className="h-4 w-4 fill-current"/>
-                        <span>AI Power: <strong>Aktív</strong></span>
-                    </div>
                 </header>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
@@ -511,7 +507,7 @@ const handleGenerate = async (noteId: number, type: 'quiz' | 'summary' | 'flashc
                         <button onClick={() => {setSearchQuery(''); setSelectedFilter('all');}} className="mt-6 px-6 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg transition">Szűrők törlése</button>
                     </div>
                 ) : (
-                    <div ref={animationParent} className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    <div ref={animationParent} className="grid gap-8 grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))]">
                         {filteredNotes.map(note => (
                             <div key={note.id} className={`group relative p-[2px] rounded-3xl bg-gradient-to-br from-indigo-500/20 via-slate-800 to-indigo-500/20 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/20 origin-center ${deletingIds.includes(note.id) ? 'scale-50 opacity-0 pointer-events-none' : 'hover:-translate-y-2 scale-100 opacity-100'} ${newNoteId === note.id ? 'ring-2 ring-fuchsia-500 shadow-[0_0_30px_rgba(217,70,239,0.5)] z-40 scale-[1.02]' : ''}`}>
                                 <div className="bg-[#0f1014] rounded-[22px] h-full p-4 sm:p-6 relative z-10 flex flex-col overflow-hidden">
@@ -542,29 +538,29 @@ const handleGenerate = async (noteId: number, type: 'quiz' | 'summary' | 'flashc
                                             <MessageSquare className="w-5 h-5 text-indigo-400 group-hover/chat:text-white relative z-10 transition-colors" />
                                             <span className="font-bold text-sm tracking-widest text-indigo-300 group-hover/chat:text-white relative z-10 transition-colors uppercase">AI Mentor Chat</span>
                                         </button>
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                                        <div className="grid grid-cols-2 gap-2 sm:gap-3">
                                             <button onClick={()=>handleGenerate(note.id, 'quiz')} disabled={generatingId === note.id} className="group/quiz relative flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#1a1b23] border border-blue-500/30 hover:border-blue-400 shadow-sm hover:shadow-blue-500/40 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden disabled:opacity-80">
                                                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-600 opacity-0 group-hover/quiz:opacity-100 transition-opacity duration-300"></div>
-                                                <Brain className="w-4 h-4 text-blue-400 group-hover/quiz:text-white relative z-10 transition-colors"/> 
-                                                <span className="font-bold text-xs tracking-wide text-slate-300 group-hover/quiz:text-white relative z-10 transition-colors">KVÍZ</span>
+                                                <Brain className="w-4 h-4 shrink-0 text-blue-400 group-hover/quiz:text-white relative z-10 transition-colors"/> 
+                                                <span className="font-bold text-xs tracking-wide whitespace-nowrap text-slate-300 group-hover/quiz:text-white relative z-10 transition-colors">KVÍZ</span>
                                             </button>
                                             
                                             <button onClick={()=>handleGenerate(note.id, 'completion')} disabled={generatingId === note.id} className="group/comp relative flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#1a1b23] border border-orange-500/30 hover:border-orange-400 shadow-sm hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden disabled:opacity-80">
                                                 <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-pink-500 opacity-0 group-hover/comp:opacity-100 transition-opacity duration-300"></div>
-                                                <Type className="w-4 h-4 text-orange-400 group-hover/comp:text-white relative z-10 transition-colors"/>
-                                                <span className="font-bold text-xs tracking-wide text-slate-300 group-hover/comp:text-white relative z-10 transition-colors">LYUKAS</span>
+                                                <Type className="w-4 h-4 shrink-0 text-orange-400 group-hover/comp:text-white relative z-10 transition-colors"/>
+                                                <span className="font-bold text-xs tracking-wide whitespace-nowrap text-slate-300 group-hover/comp:text-white relative z-10 transition-colors">LYUKAS</span>
                                             </button>
                                             
                                             <button onClick={()=>handleGenerate(note.id, 'summary')} disabled={generatingId === note.id} className="group/summ relative flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#1a1b23] border border-emerald-500/30 hover:border-emerald-400 shadow-sm hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden disabled:opacity-80">
                                                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-0 group-hover/summ:opacity-100 transition-opacity duration-300"></div>
-                                                <FileText className="w-4 h-4 text-emerald-400 group-hover/summ:text-white relative z-10 transition-colors"/>
-                                                <span className="font-bold text-xs tracking-wide text-slate-300 group-hover/summ:text-white relative z-10 transition-colors">VÁZLAT</span>
+                                                <FileText className="w-4 h-4 shrink-0 text-emerald-400 group-hover/summ:text-white relative z-10 transition-colors"/>
+                                                <span className="font-bold text-xs tracking-wide whitespace-nowrap text-slate-300 group-hover/summ:text-white relative z-10 transition-colors">VÁZLAT</span>
                                             </button>
                                             
                                             <button onClick={()=>handleGenerate(note.id, 'flashcards')} disabled={generatingId === note.id} className="group/flash relative flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#1a1b23] border border-purple-500/30 hover:border-purple-400 shadow-sm hover:shadow-purple-500/40 hover:-translate-y-0.5 transition-all duration-300 overflow-hidden disabled:opacity-80">
                                                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-fuchsia-500 opacity-0 group-hover/flash:opacity-100 transition-opacity duration-300"></div>
-                                                <Layers className="w-4 h-4 text-purple-400 group-hover/flash:text-white relative z-10 transition-colors"/>
-                                                <span className="font-bold text-xs tracking-wide text-slate-300 group-hover/flash:text-white relative z-10 transition-colors">KÁRTYÁK</span>
+                                                <Layers className="w-4 h-4 shrink-0 text-purple-400 group-hover/flash:text-white relative z-10 transition-colors"/>
+                                                <span className="font-bold text-xs tracking-wide whitespace-nowrap text-slate-300 group-hover/flash:text-white relative z-10 transition-colors">KÁRTYÁK</span>
                                             </button>
                                         </div>
                                     </div>
