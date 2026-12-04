@@ -16,7 +16,7 @@ Lumin is a modern, cloud-native full-stack web application designed to revolutio
 - **Framework**: FastAPI (Python)
 - **Database**: PostgreSQL (Neon Serverless)
 - **ORM**: SQLAlchemy with Alembic for migrations
-- **AI Integration**: Groq API (LLaMA 3.3 model)
+- **AI Integration**: Groq API (open-weight LLM, `openai/gpt-oss-120b` by default)
 - **Security**: Python-jose (JWT), Passlib (Bcrypt)
 
 ### Frontend

@@ -7,6 +7,9 @@ from groq import Groq
 
 load_dotenv()
 
+# A használt nyelvi modell; a GROQ_MODEL környezeti változóval felülírható.
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
 JSON_FENCE_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)\s*```", re.IGNORECASE)
 
 def get_ai_client():
@@ -142,7 +145,7 @@ def _validate_flashcards(payload) -> list[dict]:
 
 async def generate_from_content(prompt_type: str, content: str, style: str = "general"):
     """
-    Dinamikus, prompt-alapú tartalomgenerálás az AI szolgáltatás (LLaMA) segítségével.
+    Dinamikus, prompt-alapú tartalomgenerálás az AI szolgáltatás (Groq API) segítségével.
     
     Args:
         prompt_type (str): A kért feladattípus (pl. quiz, completion, flashcards, summary).
@@ -154,7 +157,7 @@ async def generate_from_content(prompt_type: str, content: str, style: str = "ge
              formátumban (vázlat esetén).
     """
     client = get_ai_client()
-    model_name = 'llama-3.3-70b-versatile'
+    model_name = GROQ_MODEL
 
     text_content = content
     match = re.search(r"\[FILE_PATH:(.*?)\]", content)
@@ -260,7 +263,7 @@ async def check_completion_answer(user_answer: str, correct_answer: str):
         str: JSON formátumú értékelés boolean eredménnyel és visszajelzéssel.
     """
     client = get_ai_client()
-    model_name = 'llama-3.3-70b-versatile'
+    model_name = GROQ_MODEL
     
     prompt = f"""
     Hasonlítsd össze a felhasználó válaszát a helyes válasszal.
@@ -312,7 +315,7 @@ async def chat_with_note(note_title: str, note_content: str, user_message: str):
               jelzéssel ('is_off_topic').
     """
     client = get_ai_client()
-    model_name = 'llama-3.3-70b-versatile'
+    model_name = GROQ_MODEL
 
     clean_content = note_content
     match = re.search(r"\[FILE_PATH:(.*?)\]", note_content)
