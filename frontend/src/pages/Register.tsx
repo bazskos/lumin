@@ -39,6 +39,8 @@ const Register = () => {
       if (typeof detail === 'string') {
           if (detail.toLowerCase().includes('already registered') || detail.toLowerCase().includes('exists')) {
               errorMessage = 'Ez az email cím már foglalt. Kérlek, jelentkezz be!';
+          } else if (detail.toLowerCase().includes('username')) {
+              errorMessage = 'Ez a név már foglalt. Kérlek, adj meg egy másikat (pl. egészítsd ki egy számmal)!';
           } else {
               errorMessage = detail;
           }

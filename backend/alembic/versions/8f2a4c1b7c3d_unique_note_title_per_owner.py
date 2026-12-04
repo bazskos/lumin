@@ -18,9 +18,12 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    op.create_unique_constraint("uq_note_owner_title", "note", ["owner_id", "title"])
+    # Batch mód: PostgreSQL-en sima ALTER TABLE, SQLite-on (helyi fejlesztés) is működik.
+    with op.batch_alter_table("note") as batch_op:
+        batch_op.create_unique_constraint("uq_note_owner_title", ["owner_id", "title"])
 
 
 def downgrade() -> None:
-    op.drop_constraint("uq_note_owner_title", "note", type_="unique")
+    with op.batch_alter_table("note") as batch_op:
+        batch_op.drop_constraint("uq_note_owner_title", type_="unique")
 

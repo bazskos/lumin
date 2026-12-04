@@ -109,4 +109,11 @@ admin.add_view(UserAdmin)
 admin.add_view(NoteAdmin)
 admin.add_view(TaskAdmin)
 
+@app.get("/", tags=["health"])
+def health_check():
+    """
+    Állapotellenőrző (health check) végpont: jelzi, hogy az API fut és fogad kéréseket.
+    """
+    return {"status": "ok", "message": "Lumin API is running"}
+
 app.include_router(api_router, prefix="/api/v1")

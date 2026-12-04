@@ -9,6 +9,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Check, X, Loader2, Send, Trophy, Type } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { api } from '../lib/api';
+import toast from 'react-hot-toast';
 
 interface Exercise {
   part_before: string;
@@ -98,7 +99,7 @@ const CompletionPage: React.FC = () => {
 
     } catch (error) {
       console.error("Hiba:", error);
-      alert("Hiba az ellenőrzéskor");
+      toast.error("Hiba az ellenőrzéskor. Próbáld újra!");
     } finally {
       setIsChecking(false);
     }

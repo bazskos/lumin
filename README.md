@@ -16,7 +16,7 @@ Lumin is a modern, cloud-native full-stack web application designed to revolutio
 - **Framework**: FastAPI (Python)
 - **Database**: PostgreSQL (Neon Serverless)
 - **ORM**: SQLAlchemy with Alembic for migrations
-- **AI Integration**: Groq API (LLaMA 3.1/3.3 models)
+- **AI Integration**: Groq API (LLaMA 3.3 model)
 - **Security**: Python-jose (JWT), Passlib (Bcrypt)
 
 ### Frontend
@@ -24,7 +24,7 @@ Lumin is a modern, cloud-native full-stack web application designed to revolutio
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS
 - **State Management**: React Hooks & Axios Interceptors
-- **Animations**: Framer Motion / Auto-animate, Canvas Confetti
+- **Animations**: Auto-animate, Canvas Confetti
 
 ## ⚙️ Installation & Setup
 
@@ -43,7 +43,7 @@ Lumin is a modern, cloud-native full-stack web application designed to revolutio
 3. Install dependencies:
    pip install -r requirements.txt
 4. Configure environment variables:
-Create a .env file based on .env.example and fill in your credentials (DATABASE_URL, GROQ_API_KEY, SECRET_KEY).
+Create a .env file based on .env.example and fill in your credentials. `SECRET_KEY` and `ADMIN_SECRET_KEY` are required (the server will not start without them), `GROQ_API_KEY` is needed for the AI features. `DATABASE_URL` defaults to a local SQLite file, so no database server is needed for a local test run.
 5. Run database migrations:
    alembic upgrade head
 6. Start the server:

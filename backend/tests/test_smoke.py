@@ -11,11 +11,15 @@ def test_api_health_check():
     """
     Ellenőrzi, hogy a FastAPI alkalmazás elindul-e, és reagál-e a kérésekre.
     """
-    # Egy nem létező vagy root végpontra küldünk egy kérést. 
-    # Ha az app nem crashelt le és 404 Not Found vagy 200 OK érkezik, 
-    # az azt jelenti, hogy a szerver sikeresen elindult és képes kéréseket fogadni.
+    # Szimulált GET kérés küldése a gyökér végpontra
     response = client.get("/")
-    assert response.status_code in [200, 404], "Az API nem fut megfelelően."
+
+    # HTTP státuszkód és JSON válasz tartalmának validálása
+    assert response.status_code == 200, "Az API nem fut megfelelően."
+    assert response.json() == {
+        "status": "ok",
+        "message": "Lumin API is running",
+    }
 
 def test_docs_availability():
     """

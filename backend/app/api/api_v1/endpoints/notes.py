@@ -120,8 +120,10 @@ def delete_note(
         if match:
             file_path = match.group(1)
             try:
-                path = Path(file_path)
-                if path.is_file() and UPLOAD_DIR in path.parents:
+                # Feloldott (abszolút) útvonalon ellenőrzünk, így a "../" jellegű
+                # útvonal-manipuláció nem vezethet ki a feltöltési mappából.
+                path = Path(file_path).resolve()
+                if path.is_file() and UPLOAD_DIR.resolve() in path.parents:
                     path.unlink(missing_ok=True)
             except Exception:
                 # Don't block note deletion if file cleanup fails

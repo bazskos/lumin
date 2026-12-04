@@ -21,3 +21,6 @@ npm-debug.log*
 # --- Szerkesztő (IDE) fájlok ---
 .vscode/
 .idea/
+
+# --- Szakdolgozati dokumentumok (nem a repo része) ---
+fajlok/
