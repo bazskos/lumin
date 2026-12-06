@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     ADMIN_PASSWORD: str | None = None
     BACKEND_CORS_ORIGINS: str | None = None
     BACKEND_MAX_UPLOAD_MB: int = 10
+    # A feltöltött PDF szövegéből az AI-nak átadott rész legnagyobb hossza (karakter).
+    AI_CONTEXT_MAX_CHARS: int = 12000
 
     model_config = SettingsConfigDict(
         env_file=".env", 

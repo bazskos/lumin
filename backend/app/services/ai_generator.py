@@ -164,7 +164,7 @@ async def generate_from_content(prompt_type: str, content: str, style: str = "ge
     if match:
         text_content = content.replace(match.group(0), "").strip()
         if not text_content:
-            text_content = "A felhasználó egy fájlt töltött fel jegyzetként. Készíts egy általános, összefoglaló anyagot a dokumentum CÍME alapján, mivel a fájl tartalmát vizuálisan most nem tudod elemezni."
+            text_content = "A felhasználó egy fájlt töltött fel jegyzetként. Készíts egy általános, összefoglaló anyagot a dokumentum CÍME alapján, mivel a fájl tartalma nem áll rendelkezésre szövegként."
 
     subject_prompts = {
         "history": "Te egy profi történelem tanár vagy. BÁTRAN használd a saját, átfogó tudásodat a megadott téma kiegészítéséhez! Ha vázlatot írsz, MINDIG egy '⏳ Fontos Dátumok és Személyek' listával kezdd, mielőtt belemész a részletes magyarázatba.",
@@ -322,7 +322,7 @@ async def chat_with_note(note_title: str, note_content: str, user_message: str):
     if match:
         clean_content = note_content.replace(match.group(0), "").strip()
         if not clean_content:
-            clean_content = "[A jegyzet egy feltöltött fájl, melynek tartalma közvetlenül nem olvasható. Csak a címre hagyatkozz.]"
+            clean_content = "[A jegyzet egy feltöltött fájl, melynek tartalma nem áll rendelkezésre szövegként. Csak a címre hagyatkozz.]"
 
     system_prompt = f"""Te egy intelligens, magyar nyelven kommunikáló, szigorú tanulmányi mentor vagy.
 A jelenlegi tananyag TÉMÁJA: "{note_title}"

@@ -655,6 +655,7 @@ const handleGenerate = async (noteId: number, type: 'quiz' | 'summary' | 'flashc
                                         </div>
                                         <p className="text-lg font-bold text-slate-300 relative z-10">Kattints a feltöltéshez</p>
                                         <p className="text-sm text-slate-500 mt-2 relative z-10 font-medium">PDF dokumentum vagy Kép</p>
+                                        <p className="text-xs text-slate-500 mt-2 relative z-10">A PDF szövegét az AI feldolgozza; képnél a megjegyzés alapján dolgozik.</p>
                                     </div>
                                 )}
                             </div>

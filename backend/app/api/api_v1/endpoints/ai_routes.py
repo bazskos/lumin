@@ -6,6 +6,7 @@ from app.api import deps
 from app.models.note import Note
 from app.models.chat import ChatMessage
 from app.services import ai_generator
+from app.core.config import settings
 
 router = APIRouter()
 
@@ -23,6 +24,19 @@ def _enforce_ai_rate_limit(user_id: int, key: str) -> None:
     if last is not None and now - last < _AI_RATE_LIMIT_SECONDS:
         raise HTTPException(status_code=429, detail="Túl sok kérés. Próbáld újra pár másodperc múlva.")
     _ai_last_call[k] = now
+
+def _note_context(note: Note) -> str:
+    """
+    Összeállítja a jegyzetből az AI-nak átadott kontextust.
+    Szöveges jegyzetnél ez a beírt szöveg; feltöltött PDF esetén a megjegyzés
+    mellé a dokumentumból kinyert szöveg is bekerül, a beállított hosszkorlátig.
+    Kép esetén (nincs kinyert szöveg) csak a megjegyzés áll rendelkezésre.
+    """
+    context = note.content or ""
+    if note.extracted_text:
+        limit = max(1, settings.AI_CONTEXT_MAX_CHARS)
+        context += "\n\nA feltöltött PDF dokumentum szövege:\n" + note.extracted_text[:limit]
+    return context
 
 class NoteIdPayload(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -66,7 +80,7 @@ async def generate_ai_content(
     elif type == "quiz" and note.generated_quiz:
         return {"result": note.generated_quiz}
 
-    full_text = f"Title: {note.title}\n\n{note.content}"
+    full_text = f"Title: {note.title}\n\n{_note_context(note)}"
     
     # 2. lépés: Új tartalom generálása az LLM segítségével
     result = await ai_generator.generate_from_content(type, full_text, note.style)
@@ -144,7 +158,7 @@ async def send_chat_message(
 
     ai_response_data = await ai_generator.chat_with_note(
         note_title=note.title,
-        note_content=note.content,
+        note_content=_note_context(note),
         user_message=user_message
     )
 

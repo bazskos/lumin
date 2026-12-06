@@ -10,6 +10,7 @@ from sqladmin import Admin, ModelView
 from sqladmin.authentication import AuthenticationBackend
 from starlette.middleware.sessions import SessionMiddleware
 from app.db.session import engine 
+from app.db.schema_guard import ensure_schema
 from app.core.config import settings
 from app.models.chat import ChatMessage
 from app.models.user import User
@@ -17,6 +18,8 @@ from app.models.note import Note
 from app.models.task import Task
 
 app = FastAPI(title="Lumin API")
+# Hiányzó újabb oszlopok pótlása (ha az Alembic-migráció futtatása elmaradt).
+ensure_schema(engine)
 os.makedirs("uploads", exist_ok=True)
 
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")

@@ -14,6 +14,7 @@ from app.crud import note as crud_note
 from app.core.config import settings
 from app.models.note import Note as NoteModel
 from app.schemas.note import Note, NoteCreate
+from app.services.pdf_text import extract_pdf_text
 
 router = APIRouter()
 
@@ -51,8 +52,11 @@ def create_note(
     - UUID alapú egyedi fájlnév-generálás a névütközések (felülírás) ellen.
     - Chunkolt (darabolt, 1MB) fájlírás a szerver memóriájának védelme érdekében.
     - Hard limit (max 10MB) beállítása a túl nagy fájlok visszautasítására.
+    PDF esetén a szerver a mentés után kinyeri a dokumentum szövegét, és a
+    jegyzet mellett eltárolja, hogy az AI-funkciók erre épülhessenek.
     """
     mime_type = None
+    extracted_text = None
     saved_content = content or ""
 
     if file:
@@ -94,9 +98,17 @@ def create_note(
                 pass
             raise
         saved_content = f"[FILE_PATH:{file_location}] {saved_content}"
+        if mime_type == "application/pdf":
+            extracted_text = extract_pdf_text(file_location)
 
     note_in = NoteCreate(title=title, content=saved_content, style=style)
-    return crud_note.create_note(db=db, note=note_in, user_id=current_user.id, mime_type=mime_type)
+    return crud_note.create_note(
+        db=db,
+        note=note_in,
+        user_id=current_user.id,
+        mime_type=mime_type,
+        extracted_text=extracted_text,
+    )
 
 @router.delete("/{id}", response_model=Note)
 def delete_note(

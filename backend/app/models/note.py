@@ -11,6 +11,8 @@ class Note(Base):
     content = Column(Text, nullable=True)
     style = Column(String, default="general")
     mime_type = Column(String, nullable=True)
+    # A feltöltött PDF-ből kinyert szöveg (képek és szöveges jegyzetek esetén üres).
+    extracted_text = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     owner_id = Column(Integer, ForeignKey("user.id"))
     generated_quiz = Column(Text, nullable=True)
