@@ -80,6 +80,7 @@ def test_uploaded_pdf_text_is_stored_with_note(client, auth_headers, db_session)
     note = db_session.query(Note).one()
     assert response.status_code == 200
     assert note.extracted_text == PDF_SENTENCE
+    assert response.json()["text_extracted"] is True
     assert "extracted_text" not in response.json()  # a lista-válaszok nem hordozzák a teljes szöveget
 
 
@@ -87,6 +88,7 @@ def test_unreadable_pdf_upload_still_creates_note(client, auth_headers, db_sessi
     response = _upload(client, auth_headers(), "hibas.pdf", b"%PDF-1.4 hibas", "application/pdf")
 
     assert response.status_code == 200
+    assert response.json()["text_extracted"] is False  # a felület ebből tud figyelmeztetni
     assert db_session.query(Note).one().extracted_text is None
 
 

@@ -19,5 +19,10 @@ class Note(Base):
     generated_flashcards = Column(Text, nullable=True)
     generated_summary = Column(Text, nullable=True)
     generated_completion = Column(Text, nullable=True)
+    @property
+    def text_extracted(self) -> bool:
+        """Igaz, ha a feltöltött PDF-ből sikerült szöveget kinyerni."""
+        return bool(self.extracted_text)
+
     owner = relationship("User", back_populates="notes")
     chat_messages = relationship("ChatMessage", back_populates="note", cascade="all, delete-orphan")

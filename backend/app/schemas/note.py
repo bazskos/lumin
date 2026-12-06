@@ -14,5 +14,6 @@ class Note(NoteBase):
     created_at: datetime
     owner_id: int
     mime_type: str | None = None
+    text_extracted: bool = False
 
     model_config = ConfigDict(from_attributes=True)

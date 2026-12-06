@@ -225,6 +225,10 @@ const Dashboard = () => {
           colors: ['#4f46e5', '#a855f7', '#ec4899', '#00FF87']
       });
 
+      if (res.data.mime_type === 'application/pdf' && !res.data.text_extracted) {
+          toast('Ebből a PDF-ből nem sikerült szöveget kiolvasni (pl. beszkennelt vagy képként mentett dokumentum). Az AI csak a cím és a megjegyzés alapján dolgozik.', { icon: '⚠️', duration: 9000 });
+      }
+
       setNewNoteId(res.data.id);
       setTimeout(() => setNewNoteId(null), 3000);
 
